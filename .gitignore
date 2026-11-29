@@ -1,23 +1,5 @@
 *.log
 
-# Pi contains credentials and session history; track only curated extensions.
-config/pi/*
-!config/pi/agent/
-config/pi/agent/*
-!config/pi/agent/extensions/
-config/pi/agent/extensions/*
-!config/pi/agent/extensions/penguin-header.ts
-!config/pi/agent/extensions/nv.ts
-!config/pi/agent/extensions/searxng.ts
-
-# not useful to track because they're all stateful
-config/herdr/plugins.json
-config/herdr/.plugins.lock
-config/herdr/plugins/github/
-config/herdr/*.json
-config/herdr/*.sock*
-config/herdr/session-snapshots/
-config/herdr/sessions/
 # Commenting out for now. might change later. I want to see if this is ok
 #config/hypr/noctalia.lua
 #config/kitty/themes/noctalia.conf
