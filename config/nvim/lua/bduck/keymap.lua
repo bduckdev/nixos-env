@@ -32,3 +32,12 @@ vim.keymap.set("n", "<leader>u", ":UndotreeToggle<CR>", { silent = true })
 
 -- back to previous buffer
 vim.keymap.set("n", "<C-\\>", "<C-^>", { desc = "Previous buffer" })
+
+-- swap gj/gk and j/k
+vim.keymap.set("n", "j", function()
+	return vim.v.count == 0 and "gj" or "j"
+end, { expr = true })
+
+vim.keymap.set("n", "k", function()
+	return vim.v.count == 0 and "gk" or "k"
+end, { expr = true })

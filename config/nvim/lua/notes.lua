@@ -161,3 +161,6 @@ require("img-clip").setup({
 vim.keymap.set("n", "<leader>oi", "<cmd>PasteImage<CR>", {
 	desc = "Notes: Paste image from system clipboard",
 })
+
+-- render-markdown.nvim
+require("render-markdown").setup({})

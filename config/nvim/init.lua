@@ -24,6 +24,7 @@ vim.pack.add({
 	},
 	{ src = "https://github.com/yousefhadder/markdown-plus.nvim" },
 	{ src = "https://github.com/HakonHarnes/img-clip.nvim" },
+	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 })
 local function packadd(name)
 	vim.cmd("packadd " .. name)
@@ -48,6 +49,7 @@ packadd("mini.icons")
 packadd("trouble.nvim")
 packadd("snacks.nvim")
 packadd("img-clip.nvim")
+packadd("render-markdown.nvim")
 
 require("bduck")
 require("colors")
