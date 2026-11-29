@@ -28,76 +28,17 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    import-tree = {
+      url = "github:vic/import-tree";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs =
-    inputs@{
-      self,
-      nixpkgs,
-      home-manager,
-      ...
-    }:
-
-    let
-      mkHost =
-        hostModule:
-        nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-
-          specialArgs = {
-            inherit inputs;
-          };
-
-          modules = [
-            hostModule
-
-            home-manager.nixosModules.home-manager
-
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                backupFileExtension = "backup";
-                overwriteBackup = true;
-
-                extraSpecialArgs = { inherit inputs; };
-
-                users.bduck = import ./home/linux.nix;
-
-                sharedModules = [
-                  inputs.spicetify-nix.homeManagerModules.spicetify
-                ];
-              };
-            }
-          ];
-        };
-    in
-    {
-      nixosConfigurations = {
-        nixos-desktop = mkHost ./hosts/nixos-desktop;
-        nixos-laptop = mkHost ./hosts/nixos-laptop;
-      };
-
-      darwinConfigurations.macbook = inputs.nix-darwin.lib.darwinSystem {
-        specialArgs = { inherit inputs; };
-
-        modules = [
-          ./hosts/macbook
-
-          home-manager.darwinModules.home-manager
-
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "backup";
-
-              extraSpecialArgs = { inherit inputs; };
-
-              users.bduck = import ./home/darwin.nix;
-            };
-          }
-        ];
-      };
-    };
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

@@ -9,7 +9,6 @@
     ./hardware-configuration.nix
     ./sunshine.nix
   ];
-  hardware.graphics.enable32Bit = true;
 
   networking = {
     hostName = "nixos-desktop";
@@ -61,6 +60,8 @@
       };
     };
   };
+
+  hardware.graphics.enable32Bit = true;
 
   services = {
     displayManager = {
