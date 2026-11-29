@@ -34,3 +34,5 @@ config/herdr/sessions/
 
 assets/wallpapers/wallhaven
 
+*.qcow2
+result/
