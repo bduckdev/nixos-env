@@ -34,7 +34,7 @@
           <key>activeGuide</key>
           <string>#16181a</string>
           <key>findHighlight</key>
-          <string>#17889c</string>
+          <string>#355157</string>
           <key>gutterForeground</key>
           <string>#60646d</string>
         </dict>
@@ -735,7 +735,7 @@
         <key>settings</key>
         <dict>
           <key>foreground</key>
-          <string>#e4d4f7</string>
+          <string>#c28ffb</string>
         </dict>
       </dict>
       <dict>
@@ -757,7 +757,7 @@
         <key>settings</key>
         <dict>
           <key>foreground</key>
-          <string>#e4d4f7</string>
+          <string>#c28ffb</string>
         </dict>
       </dict>
       <dict>
@@ -1060,7 +1060,7 @@
         <key>settings</key>
         <dict>
           <key>foreground</key>
-          <string>#e4d4f7</string>
+          <string>#c28ffb</string>
         </dict>
       </dict>
       <dict>
@@ -1180,7 +1180,7 @@
         <key>settings</key>
         <dict>
           <key>foreground</key>
-          <string>#3c3f44</string>
+          <string>#3c4048</string>
           <key>fontStyle</key>
           <string>strikethrough</string>
         </dict>

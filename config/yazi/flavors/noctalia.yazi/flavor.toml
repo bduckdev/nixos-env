@@ -8,14 +8,14 @@ find_keyword = { fg = "#e8796f", bold = true, italic = true, underline = true }
 find_position = { fg = "#e8796f", bold = true, italic = true }
 
 # Marker
-marker_copied = { fg = "#56179c", bg = "#56179c" }
-marker_cut = { fg = "#56179c", bg = "#56179c" }
+marker_copied = { fg = "#443657", bg = "#443657" }
+marker_cut = { fg = "#443657", bg = "#443657" }
 marker_marked = { fg = "#e8796f", bg = "#e8796f" }
 marker_selected = { fg = "#b07ee8", bg = "#b07ee8" }
 
 # Count
-count_copied = { fg = "#e4d4f7", bg = "#56179c" }
-count_cut = { fg = "#e4d4f7", bg = "#56179c" }
+count_copied = { fg = "#c28ffb", bg = "#443657" }
+count_cut = { fg = "#c28ffb", bg = "#443657" }
 count_selected = { fg = "#16181a", bg = "#b07ee8" }
 
 # Border
@@ -40,8 +40,8 @@ progress_error = { fg = "#e8796f", bg = "#16181a" }
 perm_type = { fg = "#7ed8e8" }
 perm_write = { fg = "#b07ee8" }
 perm_exec = { fg = "#e8796f" }
-perm_read = { fg = "#56179c" }
-perm_sep = { fg = "#8e7118" }
+perm_read = { fg = "#443657" }
+perm_sep = { fg = "#534c35" }
 
 # : ]]]
 
@@ -96,7 +96,7 @@ border = { fg = "#e3c875", bg = "#16181a" }
 [tasks]
 border = { fg = "#e3c875" }
 title = {}
-hovered = { fg = "#56179c", underline = true }
+hovered = { fg = "#443657", underline = true }
 
 # : ]]]
 
@@ -164,7 +164,7 @@ rules = [
     { mime = "application/{pdf,doc,rtf}", fg = "#b07ee8" },
 
     # Special files
-    { mime = "*", is = "orphan", fg = "#f8d6d3", bg = "#911e13" },
+    { mime = "*", is = "orphan", fg = "#f8877c", bg = "#553533" },
     { mime = "application/*exec*", fg = "#e8796f" },
 
     # Fallback

@@ -31,6 +31,7 @@ in
     ./modules/tmux.nix
     ./modules/firefox.nix
     ./modules/zsh.nix
+    ./modules/omp.nix
   ];
   home = {
     username = "bduck";
@@ -39,7 +40,6 @@ in
       "Pictures/Wallpapers".source = create_symlink "${assets}/wallpapers";
       ".tmux-layouts".source = create_symlink "${dotfiles}/tmuxifier";
       ".local/bin".source = create_symlink "${dotfiles}/scripts";
-      ".pi".source = create_symlink "${dotfiles}/pi";
     };
   };
 
@@ -168,7 +168,6 @@ in
     nodejs
     obs-studio
     pavucontrol
-    pi-coding-agent
     prettierd
     proton-vpn
     python3
@@ -177,7 +176,6 @@ in
     revive
     ripgrep
     rustup
-    # spacetimedb takes 15 years to compile
     statix
     swayimg
     stylua
@@ -190,9 +188,7 @@ in
     tree-sitter
     typescript-language-server
     unzip
-    wlr-randr
     yazi
-    #zotero # disabled because dependency is eol atm
     zoxide
     inputs.helium.packages.${system}.default
   ];

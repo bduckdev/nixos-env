@@ -56,16 +56,12 @@ in
     };
   };
 
-  services = {
-    easyeffects = {
-      enable = true;
-    };
-  };
-
   qt = {
     enable = true;
     platformTheme.name = "kde";
   };
+
+  services.easyeffects.enable = true;
 
   home.packages = with pkgs; [
     adw-gtk3
@@ -78,6 +74,7 @@ in
     mpvpaper
     nvd
     protonup-qt
+    quickshell
     retroarch
     satty
     seer
@@ -85,5 +82,7 @@ in
     sone
     stremio-linux-shell
     tetrio-desktop
+    usbutils
+    wlr-randr
   ];
 }

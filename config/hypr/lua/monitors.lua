@@ -71,7 +71,7 @@ function Monitors.setup(hostname)
 
 	hl.monitor({
 		output = asus_27inch_5k,
-		mode = "5120x2880@60",
+		mode = "5120x2880@120",
 		position = "auto",
 		scale = 2,
 	})

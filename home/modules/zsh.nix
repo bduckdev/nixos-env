@@ -17,7 +17,8 @@
         hm = ''herdr-project "$HOME/nixos-env"'';
         tm = "BDUCK_TMUX_LAYOUT_START_WINDOW=3 BDUCK_TMUX_LAYOUT_SESSION_DIR=~/nixos-env tmuxifier load-session dev";
         tn = "tmuxifier load-session notes";
-        hms = "nh search options --scope home-manager";
+        nhms = "nh search options --scope home-manager";
+        nhu = "nh os switch --update-input";
       };
 
       initContent = ''

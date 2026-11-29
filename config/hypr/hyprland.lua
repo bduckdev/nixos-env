@@ -11,7 +11,7 @@ hl.on("hyprland.start", function()
 	end
 
 	-- I could do launching apps at startup like this, but i don't want to enable xp waste
-	for _, app in ipairs({ "kitty", "firefox", "obsidian" }) do
+	for _, app in ipairs({ "noctalia", "kitty", "firefox", "obsidian" }) do
 		hl.exec_cmd(app)
 	end
 end)

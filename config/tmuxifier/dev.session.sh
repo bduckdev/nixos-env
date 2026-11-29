@@ -11,7 +11,7 @@ if initialize_session "${BDUCK_TMUX_LAYOUT_SESSION_NAME}"; then
 	new_window 
 
 	new_window 
-	run_cmd "pi"
+	run_cmd "omp"
 fi
 
 if [[ -n "$BDUCK_TMUX_LAYOUT_START_WINDOW" ]]; then

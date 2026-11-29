@@ -18,12 +18,12 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "wireshark"
     ];
     shell = pkgs.zsh;
 
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFt8/My570WXRzBbQi5LNMX7g0Srsw9y+Vjcc1Yj0P0r bduck@continuumcloud.com"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXlT1LZafXku9iQAeXMacUwl3A8l1cMBLUIWZ5xtanX"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINZ4rzsuIDoo/u5X89OShjMZ1fSH5o12gMrBwYyKAG+X brennantduck@gmail.com"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+SLSckUNT/LuVAn8B83lfM5o6KrHvgJxjeKJ6wxMJa brennantduck@gmail.com"
     ];
@@ -45,7 +45,7 @@
   };
 
   networking.stevenblack = {
-    enable = true;
+    enable = false;
     block = [
       "fakenews"
       "gambling"
@@ -69,11 +69,12 @@
     noctalia = {
       enable = true;
       recommendedServices.enable = true;
-      systemd = {
-        enable = true;
-        target = "wayland-session@hyprland.desktop.target";
-      };
+      #systemd = {
+      #  enable = true;
+      #  target = "wayland-session@hyprland.desktop.target";
+      #};
     };
+    wireshark.enable = true;
     zsh.enable = true;
   };
 
@@ -116,12 +117,38 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
+      wireplumber.extraConfig."51-fixed-dac-volumes" = {
+        "monitor.alsa.rules" = [
+          {
+            matches = [
+              { "device.name" = "alsa_card.usb-Solid_State_Logic_SSL_2__Mk_II-00"; }
+              { "device.name" = "alsa_card.usb-HiBy_HiBy_R4_d41d8664-00"; }
+            ];
+
+            actions.update-props = {
+              "api.alsa.soft-mixer" = true;
+              "device.routes.default-sink-volume" = 1.0;
+            };
+          }
+          {
+            matches = [
+              { "device.name" = "alsa_card.usb-Solid_State_Logic_SSL_2__Mk_II-00"; }
+              { "device.name" = "alsa_card.usb-HiBy_HiBy_R4_d41d8664-00"; }
+            ];
+            actions.update-props = {
+              "channelmix.lock-volumes" = true;
+            };
+          }
+        ];
+      };
     };
 
     tailscale = {
       enable = true;
       openFirewall = true;
     };
+
+    udisks2.enable = true;
   };
 
   nixpkgs.config.allowUnfree = true;
