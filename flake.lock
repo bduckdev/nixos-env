@@ -222,18 +222,45 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1795911899,
+        "narHash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg=",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1794042290,
+        "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "noctalia": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1794704722,
-        "narHash": "sha256-vNjpDgByudEFJMRTmQmmdGtlXgiVT/bA4+W8tYDXeF0=",
+        "lastModified": 1796085140,
+        "narHash": "sha256-Mae7I+HD0XFs1/UD09/lnCu2sVVcYLlLJYepB7/YUkQ=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "3e17932af6c5bb36c90cf425f89935c84a8e0ec7",
+        "rev": "9887f3d459cd9582ab2aa936d1091b13c4db1832",
         "type": "github"
       },
       "original": {
@@ -269,18 +296,16 @@
         "bun2nix-darwin-x64": "bun2nix-darwin-x64",
         "crane": "crane",
         "nix-bun": "nix-bun",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs_3",
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64",
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795960852,
-        "narHash": "sha256-l/7sau4O+3Xz5Tu4QvdPtgh/eqdYlqJRUwH/0MMyLQM=",
+        "lastModified": 1796128127,
+        "narHash": "sha256-civDqWDOtYf6R1aKJc95aWeg/AJf1XRv3Fc0f40LH3c=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "0119e37f39b0287717fd2360c1939ea712eca59d",
+        "rev": "1d7a0be7e5260b92a113928b6dc35e998a3951f4",
         "type": "github"
       },
       "original": {

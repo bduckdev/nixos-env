@@ -16,7 +16,6 @@
 
     noctalia = {
       url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nur = {
@@ -26,7 +25,6 @@
 
     omp = {
       url = "github:can1357/oh-my-pi";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     spicetify-nix = {
