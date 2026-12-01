@@ -3,39 +3,33 @@ git:
     - colorArg: always
       command: delta --paging=never
 gui:
-  theme:
-    activeBorderColor:
-      - "#78a8e8"
-      - bold
-    inactiveBorderColor:
-      - "#7ed8e8"
-    searchingActiveBorderColor:
-      - "#b07ee8"
-      - bold
-    optionsTextColor:
-      - "#7b8496"
-    selectedLineBgColor:
-      - "#272b2f"
-    inactiveViewSelectedLineBgColor:
-      - bold
-    cherryPickedCommitFgColor:
-      - "#7b8496"
-    cherryPickedCommitBgColor:
-      - "#b07ee8"
-    markedBaseCommitFgColor:
-      - "#b07ee8"
-    markedBaseCommitBgColor:
-      - "#e8796f"
-    unstagedChangesColor:
-      - "#e8796f"
-    defaultFgColor:
-      - "#ffffff"
+    border: rounded
+    theme:
+        activeBorderColor:
+            - "#7ed8e8"
+        inactiveBorderColor:
+            - "#7b8496"
+        searchingActiveBorderColor:
+            - "#e878d8"
+        optionsTextColor:
+            - "#3c4048"
+        selectedLineBgColor:
+            - "#3c4048"
+        cherryPickedCommitBgColor:
+            - "#3c4048"
+        cherryPickedCommitFgColor:
+            - "#e878a8"
+        unstagedChangesColor:
+            - "#e3a875"
+        defaultFgColor:
+            - "#ffffff"
+
 os:
   edit: >
     project="$(basename "$(git rev-parse --show-toplevel)")";
     nvim --server "/tmp/nvim-$project.sock" --remote "{{filename}}";
     tmux switch-client -t "$project";
-    tmux select-window -t "$project:nvim";
+    tmux select-window -t "$project:3";
     tmux display-popup -C;
 
 promptToReturnFromSubprocess: false

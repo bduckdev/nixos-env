@@ -44,20 +44,6 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  networking.stevenblack = {
-    enable = false;
-    block = [
-      "fakenews"
-      "gambling"
-      "porn"
-      "social"
-    ];
-  };
-
-  networking.extraHosts = ''
-    0.0.0.0 bing.com
-  '';
-
   security.rtkit.enable = true;
 
   programs = {
@@ -69,10 +55,10 @@
     noctalia = {
       enable = true;
       recommendedServices.enable = true;
-      #systemd = {
-      #  enable = true;
-      #  target = "wayland-session@hyprland.desktop.target";
-      #};
+      systemd = {
+        enable = true;
+        target = "wayland-session@hyprland.desktop.target";
+      };
     };
     wireshark.enable = true;
     zsh.enable = true;

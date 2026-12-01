@@ -13,7 +13,6 @@ let
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   configs = {
     bat = "bat";
-    delta = "delta";
     ghostty = "ghostty";
     herdr = "herdr";
     hypr = "hypr";
@@ -95,7 +94,7 @@ in
         mergetool.prompt = false;
 
         delta = {
-          features = "cyberdream";
+          features = "cyberdream-muted";
           navigate = true;
           dark = true;
         };
@@ -103,7 +102,7 @@ in
 
       includes = [
         {
-          path = "${config.home.homeDirectory}/.config/delta/themes/cyberdream.gitconfig";
+          path = "${config.home.homeDirectory}/.config/delta/themes/cyberdream-muted.gitconfig";
         }
         {
           condition = "gitdir:~/Work/";

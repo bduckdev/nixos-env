@@ -11,7 +11,7 @@ hl.on("hyprland.start", function()
 	end
 
 	-- I could do launching apps at startup like this, but i don't want to enable xp waste
-	for _, app in ipairs({ "noctalia", "kitty", "firefox", "obsidian" }) do
+	for _, app in ipairs({ "kitty", "firefox", "obsidian" }) do
 		hl.exec_cmd(app)
 	end
 end)
@@ -31,6 +31,7 @@ hl.config({
 	},
 
 	misc = {
+		allow_session_lock_restore = true,
 		disable_autoreload = false,
 		disable_hyprland_logo = true, -- If true disables the random hyprland logo / anime girl background. :(
 		disable_splash_rendering = true,
@@ -97,6 +98,7 @@ require("lua/animations/cosmic")
 
 -- rules for workspace assignments, etc.
 require("lua/rules")
+
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
