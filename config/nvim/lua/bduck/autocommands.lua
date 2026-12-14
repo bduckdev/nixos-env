@@ -10,21 +10,14 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHo
 	desc = "Reload externally modified files",
 })
 
+-- Nice stuff for markdown
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "markdown", "text", "gitcommit" },
 	callback = function()
-		-- Wrapping
-		vim.opt_local.wrap = true
+		vim.opt_local.formatoptions:append("t")
+		vim.opt_local.textwidth = 80
 		vim.opt_local.linebreak = true
-		vim.opt_local.breakindent = true
-		vim.opt_local.textwidth = 0
-		vim.opt_local.formatoptions:remove("t")
-
-		-- Appearance
-		vim.opt_local.colorcolumn = ""
-		vim.opt_local.conceallevel = 2
-		vim.opt_local.concealcursor = ""
 		vim.opt_local.spell = true
-		--vim.opt_local.breakindentopt = "shift:2"
+		vim.o.conceallevel = 2
 	end,
 })
