@@ -1,4 +1,5 @@
 local hostname = require("lua/hostname")
+require("lua/appearance/animations/default")
 
 local A = {
 	use_fancy_animations_and_gaps = hostname ~= "nixos-laptop",
@@ -9,7 +10,7 @@ function A.setup()
 		general = {
 			border_size = A.use_fancy_animations_and_gaps and 2 or 1,
 			gaps_in = A.use_fancy_animations_and_gaps and 5 or 0,
-			gaps_out = A.use_fancy_animations_and_gaps and 15 or 0,
+			gaps_out = A.use_fancy_animations_and_gaps and 10 or 0,
 
 			resize_on_border = false,
 
@@ -31,7 +32,7 @@ function A.setup()
 			},
 
 			blur = {
-				enabled = A.use_fancy_animations_and_gaps,
+				enabled = A.use_fancy_animations_and_gaps and hostname ~= "nixos-laptop",
 				size = 5,
 				passes = 2,
 				new_optimizations = true,
