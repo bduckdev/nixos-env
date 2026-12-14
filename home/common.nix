@@ -31,6 +31,7 @@ in
     ./modules/firefox.nix
     ./modules/zsh.nix
     ./modules/omp.nix
+    ./modules/workmux.nix
   ];
   home = {
     username = "bduck";

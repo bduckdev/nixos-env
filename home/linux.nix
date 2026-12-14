@@ -69,6 +69,7 @@ in
     bottles
     gdb
     heroic
+    libreoffice-qt
     lutris
     mgba
     mpvpaper

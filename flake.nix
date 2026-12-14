@@ -31,6 +31,8 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    workmux.url = "github:raine/workmux";
   };
 
   outputs =
