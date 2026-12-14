@@ -31,11 +31,8 @@ hl.window_rule({
 	},
 	float = true,
 })
-hl.window_rule({
-	match = { class = "dev.noctalia.Noctalia" },
-	float = true,
-	size = { 1080, 920 },
-})
+-- Workspace 3: Terminal
+-- Workspace 4: Browser
 hl.window_rule({
 	match = { class = "^helium$" },
 	workspace = "4 silent",
@@ -44,24 +41,32 @@ hl.window_rule({
 	match = { class = "^firefox$" },
 	workspace = "4 silent",
 })
+-- Workspace 5: Obsidian/Zotero
 hl.window_rule({
 	match = { class = "^md.obsidian.Obsidian$" },
 	workspace = "5 silent",
 })
+-- Workspace 7: LibreOffice
 hl.window_rule({
-	match = { class = "^proton.vpn.app.gtk$" },
-	workspace = "6 silent",
+	match = { class = "^libreoffice.*$" },
+	workspace = "7",
 })
+hl.window_rule({
+	match = { class = "^soffice" },
+	workspace = "7",
+})
+-- Workspace 8: Hypervisors
 hl.window_rule({
 	match = { class = "^com.moonlight_stream.Moonlight$" },
 	workspace = "8",
 })
+-- Workspace 9: Communication
 hl.window_rule({
 	match = { class = "^org.telegram.desktop$" },
 	workspace = "9 silent",
 	float = false,
-	size = { 750, 650 },
-	move = { 1100, 150 },
+	--size = { 750, 650 },
+	--move = { 1100, 150 },
 })
 hl.window_rule({
 	match = { class = "^discord$" },
@@ -69,6 +74,11 @@ hl.window_rule({
 	float = false,
 	--size = { 1000, 900 },
 	--move = { 50, 70 },
+})
+-- Workspace 10: Music
+hl.window_rule({
+	match = { class = "^sone$" },
+	workspace = "10 silent",
 })
 hl.window_rule({
 	match = { class = "^Spotify$" },
@@ -101,14 +111,6 @@ hl.window_rule({
 	no_focus = true,
 })
 
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
-
 -- Hyprland-run windowrule
 hl.window_rule({
 	name = "move-hyprland-run",
@@ -116,6 +118,12 @@ hl.window_rule({
 
 	move = "20 monitor_h-120",
 	float = true,
+})
+
+hl.window_rule({
+	match = { class = "dev.noctalia.Noctalia" },
+	float = true,
+	size = { 1080, 920 },
 })
 
 hl.layer_rule({
