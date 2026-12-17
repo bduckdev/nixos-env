@@ -1,8 +1,9 @@
-local hostname = require("lua/hostname")
+local hostname = require("lua/utils").get_hostname()
 
 -- Handles monitor setup and workspace assignment
 local builtin = { output = "eDP-1", mode = "1900x1200@60", position = "auto", scale = 1 }
 
+-- Monitor Configurations
 local asus_27inch_5k = {
 	output = "desc:ASUSTek COMPUTER INC XG27JCG",
 	mode = "5120x2880@120",
@@ -13,10 +14,17 @@ local asus_27inch_5k = {
 local asus_16inch_hd = {
 	output = "desc:ASUSTek COMPUTER INC MQ16FC",
 	mode = "1920x1200@60",
-	disabled = false,
+	disabled = true,
 	position = "auto",
 	scale = 1.25,
 	--	transform = 1,
+}
+
+local virtual_moonlight = {
+	output = "STREAM",
+	mode = "1920x1080@60",
+	position = "auto",
+	scale = 1,
 }
 
 local Monitors = {
@@ -74,12 +82,7 @@ end
 
 function Monitors.setup()
 	if hostname == "nixos-desktop" then
-		hl.monitor({
-			output = "STREAM",
-			mode = "1920x1080@60",
-			position = "auto",
-			scale = 1,
-		})
+		hl.monitor(virtual_moonlight)
 	elseif hostname == "nixos-laptop" then
 		hl.monitor(builtin)
 	end

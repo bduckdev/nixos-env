@@ -1,6 +1,6 @@
-local hostname = require("lua/hostname")
+local hostname = require("lua/utils").get_hostname()
 local monitors = require("lua/monitors")
-monitors.setup(hostname)
+monitors.setup()
 local appearance = require("lua/appearance")
 appearance.setup()
 
@@ -10,8 +10,9 @@ hl.on("hyprland.start", function()
 		hl.exec_cmd("hyprctl output create headless STREAM")
 	end
 
+	hl.exec_cmd("kitty", { workspace = 3 })
 	-- I could do launching apps at startup like this, but i don't want to enable xp waste
-	for _, app in ipairs({ "kitty", "firefox", "obsidian", "sone" }) do
+	for _, app in ipairs({ "firefox", "obsidian", "sone" }) do
 		hl.exec_cmd(app)
 	end
 end)

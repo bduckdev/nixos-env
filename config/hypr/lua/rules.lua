@@ -1,35 +1,23 @@
---------------------------------
----- WINDOWS AND WORKSPACES ----
---------------------------------
+-- Window Rules
 
--- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
+-- Assignments
 
--- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
--- "Smart gaps" / "No gaps when only"
--- uncomment all if you wish to use that.
--- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
---hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
-hl.window_rule({
-	name = "no-gaps-wtv1",
-	match = { float = false, workspace = "w[tv1]" },
-	border_size = 0,
-	rounding = 0,
-})
---
---hl.window_rule({
---	name = "no-gaps-f1",
---	match = { float = false, workspace = "f[1]" },
---	border_size = 0,
---	rounding = 0,
---})
-
+-- Workspace 1: Floating
 hl.window_rule({
 	name = "workspace-1-floating",
 	match = {
 		workspace = "1",
 	},
 	float = true,
+})
+-- Workspace 2: Informational GUI Apps
+hl.window_rule({
+	match = { class = "^Chatgpt$" },
+	workspace = "2",
+})
+hl.window_rule({
+	match = { class = "^readest$" },
+	workspace = "2",
 })
 -- Workspace 3: Terminal
 -- Workspace 4: Browser
@@ -85,19 +73,28 @@ hl.window_rule({
 	workspace = "10 silent",
 })
 
--- Example window rules that are useful
+-- Other Rules
 
-local suppressMaximizeRule = hl.window_rule({
-	-- Ignore maximize requests from all apps. You'll probably like this.
+-- Smart gaps
+--hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+--hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
+-- Smart borders
+hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, border_size = 0 })
+hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0 })
+-- Smart rounding (useless on my config)
+hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = 0 })
+hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = 0 })
+
+-- Ignore maximize requests from all apps.
+hl.window_rule({
 	name = "suppress-maximize-events",
 	match = { class = ".*" },
 
 	suppress_event = "maximize",
 })
--- suppressMaximizeRule:set_enabled(false)
 
+-- Fix some dragging issues with XWayland
 hl.window_rule({
-	-- Fix some dragging issues with XWayland
 	name = "fix-xwayland-drags",
 	match = {
 		class = "^$",
@@ -110,8 +107,7 @@ hl.window_rule({
 
 	no_focus = true,
 })
-
--- Hyprland-run windowrule
+-- Hyprland-run windowrule (emergency application launcher)
 hl.window_rule({
 	name = "move-hyprland-run",
 	match = { class = "hyprland-run" },
@@ -120,12 +116,12 @@ hl.window_rule({
 	float = true,
 })
 
+-- Noctalia Rules
 hl.window_rule({
 	match = { class = "dev.noctalia.Noctalia" },
 	float = true,
 	size = { 1080, 920 },
 })
-
 hl.layer_rule({
 	name = "noctalia",
 	match = {
