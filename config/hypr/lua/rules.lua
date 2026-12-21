@@ -2,14 +2,14 @@
 
 -- Assignments
 
--- Workspace 1: Floating
-hl.window_rule({
-	name = "workspace-1-floating",
-	match = {
-		workspace = "1",
-	},
-	float = true,
-})
+---- Workspace 1: Floating
+--hl.window_rule({
+--	name = "workspace-1-floating",
+--	match = {
+--		workspace = "1",
+--	},
+--	float = true,
+--})
 -- Workspace 2: Informational GUI Apps
 hl.window_rule({
 	match = { class = "^Chatgpt$" },

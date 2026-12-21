@@ -25,4 +25,19 @@ function Utils.get_hostname()
 	return hostname
 end
 
+-- Debounce an event
+local pending_update
+function Utils.schedule_event(cb)
+	if pending_update then
+		pending_update:set_enabled(false)
+	end
+
+	pending_update = hl.timer(function()
+		cb()
+	end, {
+		timeout = 2000,
+		type = "oneshot",
+	})
+end
+
 return Utils

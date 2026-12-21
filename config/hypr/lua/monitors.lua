@@ -1,4 +1,5 @@
-local hostname = require("lua/utils").get_hostname()
+local utils = require("lua/utils")
+local hostname = utils.get_hostname()
 
 -- Handles monitor setup and workspace assignment
 local builtin = { output = "eDP-1", mode = "1900x1200@60", position = "auto", scale = 1 }
