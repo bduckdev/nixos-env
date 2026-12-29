@@ -2,7 +2,7 @@ local hostname = require("lua/utils").get_hostname()
 require("lua/appearance/animations/default")
 
 local A = {
-	use_fancy_animations_and_gaps = hostname ~= "nixos-laptop" or true,
+	use_fancy_animations_and_gaps = hostname ~= "nixos-laptop",
 }
 
 function A.setup()

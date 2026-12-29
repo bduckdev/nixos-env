@@ -56,6 +56,37 @@ hl.config({
 	},
 })
 
+-- zoom indicator
+local function updateDots()
+	for _, ws in ipairs(hl.get_workspaces()) do
+		local id = tostring(ws.id)
+
+		if ws.id > 0 and (ws.name == id or ws.name == id .. " 󰍉") then
+			local win = ws.fullscreen_window
+			local name = (win and win.fullscreen == 1) and id .. " 󰍉" or id
+
+			if ws.name ~= name then
+				hl.dispatch(hl.dsp.workspace.rename({
+					workspace = ws,
+					name = name,
+				}))
+			end
+		end
+	end
+end
+
+for _, event in ipairs({
+	"window.fullscreen",
+	"window.move_to_workspace",
+	"window.open",
+	"window.destroy",
+	"config.reloaded",
+}) do
+	hl.on(event, function()
+		hl.timer(updateDots, { timeout = 10, type = "oneshot" })
+	end)
+end
+
 require("lua/input")
 
 -- rules for workspace assignments, etc.

@@ -5,7 +5,6 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 local terminal = "kitty"
 local fileManager = terminal .. " -e yazi"
-local aiChat = "firefox --new-window chatgpt.com"
 local ipc = "noctalia msg "
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
